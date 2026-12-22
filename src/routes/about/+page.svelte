@@ -30,7 +30,7 @@
 
     const timeline = [
         { when: 'Grade 10', what: 'Built my first websites with HTML and CSS.' },
-        { when: 'Grades 11–12', what: 'Made Java games with my co-developer, Sam: Brick Breaker, Slider, Rush Hour and a text adventure.' },
+        { when: 'Grades 11–12', what: 'Made Java games: Slider on my own, and Rush Hour, Brick Breaker and a text adventure with my co-developer, Sam.' },
         { when: 'Year 1', what: 'Learned the principles behind good design alongside my CS courses.' },
         { when: 'Year 2', what: 'Led the design of Party Islands, a multiplayer typing game, and realized UX was what I\'d been drawn to all along.' },
         { when: 'Now', what: 'Designing for trACT Software and 3D Western, and working through Google\'s UX Design Certificate.' }

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Don't Die</title>
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #b6dd7b; }
+#screen { width: 1300px; height: 800px; touch-action: none; -webkit-user-select: none; user-select: none; }
+</style>
+<script src="https://cjrtnc.leaningtech.com/5.1/loader.js"></script>
+</head>
+<body>
+<div id="screen"></div>
+<script type="module">
+// Runs the original Java game (see /games/dontdie in the repo) with CheerpJ.
+// It always draws at 1300 x 800; the page that embeds it scales the whole iframe to fit.
+const screen = document.getElementById('screen');
+const tell = (state) => parent.postMessage({ game: 'dontdie', state }, location.origin);
+
+// The Java game only knows about a mouse, so turn a finger into one
+const asMouse = { touchstart: 'mousedown', touchmove: 'mousemove', touchend: 'mouseup', touchcancel: 'mouseup' };
+// Game keys pressed while the page around the game has focus
+const codes = { arrowleft: 37, arrowup: 38, arrowright: 39, arrowdown: 40, a: 65, w: 87, d: 68, s: 83, ' ': 32 };
+// CheerpJ reads keys through hidden text boxes. The read-only one never opens a phone's keyboard.
+const focusGame = () => (screen.querySelector('textarea[readonly]') ?? screen.querySelector('#cheerpjDisplay'))?.focus({ preventScroll: true });
+addEventListener('focus', () => setTimeout(focusGame));
+addEventListener('message', (e) => {
+    const keyCode = codes[e.data?.key?.toLowerCase()];
+    if (e.origin !== location.origin || !keyCode) return;
+    focusGame();
+    const code = keyCode === 32 ? 'Space' : keyCode < 41 ? e.data.key : 'Key' + e.data.key.toUpperCase();
+    for (const type of ['keydown', 'keyup']) document.activeElement.dispatchEvent(new KeyboardEvent(type, { key: e.data.key, code, keyCode, which: keyCode, bubbles: true, cancelable: true }));
+});
+
+let target = null;
+for (const [touch, mouse] of Object.entries(asMouse)) {
+    screen.addEventListener(touch, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const t = e.changedTouches[0];
+        if (touch === 'touchstart') target = e.target;
+        const at = { bubbles: true, cancelable: true, clientX: t.clientX, clientY: t.clientY, button: 0, buttons: mouse === 'mouseup' ? 0 : 1, view: window };
+        if (touch === 'touchstart') target?.dispatchEvent(new MouseEvent('mousemove', { ...at, buttons: 0 }));
+        target?.dispatchEvent(new MouseEvent(mouse, at));
+    }, { capture: true, passive: false });
+}
+
+try {
+    await cheerpjInit({ status: 'none' });
+    cheerpjCreateDisplay(1300, 800, screen);
+    cheerpjRunJar('/app/games/dontdie/dontdie.jar').catch(() => tell('error'));
+    // Ready once the title screen is really on screen, not just an empty grey window
+    const probe = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+    const drawn = () => [...screen.querySelectorAll('canvas')].some((c) => {
+        if (c.width < 400) return false;
+        probe.clearRect(0, 0, 1, 1);
+        probe.drawImage(c, c.width * 0.02, c.height * 0.2, 1, 1, 0, 0, 1, 1);
+        const [r, g, b, a] = probe.getImageData(0, 0, 1, 1).data;
+        // CheerpJ keeps red and blue swapped in its canvas, so compare them without caring which is which
+        return a > 200 && g > 200 && Math.abs(r - b) > 40;
+    });
+    let waited = 0;
+    const timer = setInterval(() => {
+        const open = screen.querySelector('canvas') && !screen.querySelector('.cheerpjLoading');
+        if (open) waited += 100;
+        if (open && (drawn() || waited > 8000)) {
+            clearInterval(timer);
+            focusGame();
+            tell('ready');
+        }
+    }, 100);
+} catch {
+    tell('error');
+}
+</script>
+</body>
+</html>

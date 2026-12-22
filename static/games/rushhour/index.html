@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rush Hour</title>
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #b3c7e2; }
+#screen { width: 500px; height: 800px; touch-action: none; -webkit-user-select: none; user-select: none; }
+</style>
+<script src="https://cjrtnc.leaningtech.com/5.1/loader.js"></script>
+</head>
+<body>
+<div id="screen"></div>
+<script type="module">
+// Runs the original Java game (see /games/rushhour in the repo) with CheerpJ.
+// It always draws at 500 x 800; the page that embeds it scales the whole iframe to fit.
+const screen = document.getElementById('screen');
+const tell = (state) => parent.postMessage({ game: 'rushhour', state }, location.origin);
+
+// The Java game only knows about a mouse, so turn a finger into one
+const asMouse = { touchstart: 'mousedown', touchmove: 'mousemove', touchend: 'mouseup', touchcancel: 'mouseup' };
+let target = null;
+for (const [touch, mouse] of Object.entries(asMouse)) {
+    screen.addEventListener(touch, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const t = e.changedTouches[0];
+        if (touch === 'touchstart') target = e.target;
+        const at = { bubbles: true, cancelable: true, clientX: t.clientX, clientY: t.clientY, button: 0, buttons: mouse === 'mouseup' ? 0 : 1, view: window };
+        if (touch === 'touchstart') target?.dispatchEvent(new MouseEvent('mousemove', { ...at, buttons: 0 }));
+        target?.dispatchEvent(new MouseEvent(mouse, at));
+    }, { capture: true, passive: false });
+}
+
+try {
+    await cheerpjInit({ status: 'none' });
+    cheerpjCreateDisplay(500, 800, screen);
+    cheerpjRunJar('/app/games/rushhour/rushhour.jar').catch(() => tell('error'));
+    // Ready once the pink level buttons are really on screen, not just an empty grey window
+    const probe = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+    const drawn = () => [...screen.querySelectorAll('canvas')].some((c) => {
+        if (c.width < 400) return false;
+        probe.clearRect(0, 0, 1, 1);
+        probe.drawImage(c, c.width * 0.1, c.height * 0.36, 1, 1, 0, 0, 1, 1);
+        const [r, g, b, a] = probe.getImageData(0, 0, 1, 1).data;
+        return a > 200 && r - g > 25 && b - g > 15;
+    });
+    let waited = 0;
+    const timer = setInterval(() => {
+        const open = screen.querySelector('canvas') && !screen.querySelector('.cheerpjLoading');
+        if (open) waited += 100;
+        if (open && (drawn() || waited > 8000)) {
+            clearInterval(timer);
+            tell('ready');
+        }
+    }, 100);
+} catch {
+    tell('error');
+}
+</script>
+</body>
+</html>

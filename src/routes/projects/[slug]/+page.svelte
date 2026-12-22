@@ -161,6 +161,7 @@
                 <img
                     src={project.coverImage}
                     alt={project.name}
+                    style:object-position={project.coverPosition}
                     on:error={(e) => (/** @type {HTMLImageElement} */ (e.currentTarget).src = '/placeholder.png')}
                 />
             </div>

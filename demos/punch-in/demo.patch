@@ -1,0 +1,267 @@
+diff --git a/index.html b/index.html
+index 3070c55..e57055a 100644
+--- a/index.html
++++ b/index.html
+@@ -4,7 +4,8 @@
+     <meta charset="UTF-8" />
+     <link rel="icon" type="image/svg+xml" href="" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+-    <title>Employee Punch-in</title>
++    <title>Punch-In Demo</title>
++    <meta name="robots" content="noindex" />
+   </head>
+   <body>
+     <div id="app"></div>
+diff --git a/public/api/employees.json b/public/api/employees.json
+index 7d8dd7f..5aa99f3 100644
+--- a/public/api/employees.json
++++ b/public/api/employees.json
+@@ -1,30 +1,58 @@
+ [
+   {
+-    "fullname": "John Smith",
++    "fullname": "John",
+     "displayname": "John",
+     "password": "123",
+     "office": "Toronto",
+-    "groups": "Engineering"
++    "groups": "Sales"
+   },
+   {
+-    "fullname": "Jane Doe",
++    "fullname": "Jane",
+     "displayname": "Jane",
+     "password": "123",
+     "office": "London",
+     "groups": "Marketing"
+   },
+   {
+-    "fullname": "Samuel Deitz",
++    "fullname": "Sam",
+     "displayname": "Sam",
+     "password": "123",
+     "office": "London",
+     "groups": "Front-End Web Development"
+   },
+   {
+-    "fullname": "Arielle Tetelbaum",
++    "fullname": "Ari",
+     "displayname": "Ari",
+     "password": "123",
+     "office": "London",
+-    "groups": "Front-End Web Development"
++    "groups": "UI/UX Design"
++  },
++  {
++    "fullname": "Maya",
++    "displayname": "Maya",
++    "password": "123",
++    "office": "Toronto",
++    "groups": "Accounting"
++  },
++  {
++    "fullname": "Leo",
++    "displayname": "Leo",
++    "password": "123",
++    "office": "London",
++    "groups": "Warehouse"
++  },
++  {
++    "fullname": "Priya",
++    "displayname": "Priya",
++    "password": "123",
++    "office": "Toronto",
++    "groups": "Customer Service"
++  },
++  {
++    "fullname": "Omar",
++    "displayname": "Omar",
++    "password": "123",
++    "office": "London",
++    "groups": "Warehouse"
+   }
+-]
++]
+\ No newline at end of file
+diff --git a/public/api/status.json b/public/api/status.json
+index cefad8c..924bfd8 100644
+--- a/public/api/status.json
++++ b/public/api/status.json
+@@ -1,38 +1,74 @@
+ [
+   {
+-    "fullname": "John Smith",
++    "fullname": "John",
+     "displayname": "John",
+-    "status": "Out",
+-    "time": "15:00",
+-    "date": "2026-1-26",
++    "status": "In",
++    "time": "8:58",
++    "date": "",
+     "office": "Toronto",
+-    "groups": "Engineering"
++    "groups": "Sales"
+   },
+   {
+-    "fullname": "Jane Smith",
++    "fullname": "Jane",
+     "displayname": "Jane",
+-    "status": "Out",
+-    "time": "13:00",
+-    "date": "2026-1-26",
+-    "office": "Toronto",
+-    "groups": "Engineering"
++    "status": "In",
++    "time": "8:45",
++    "date": "",
++    "office": "London",
++    "groups": "Marketing"
+   },
+   {
+-    "fullname": "Samuel Deitz",
++    "fullname": "Sam",
+     "displayname": "Sam",
+-    "status": "Out",
+-    "time": "5:00",
+-    "date": "2026-1-26",
++    "status": "In",
++    "time": "9:02",
++    "date": "",
+     "office": "London",
+     "groups": "Front-End Web Development"
+   },
+   {
+-    "fullname": "Arielle Tetelbaum",
++    "fullname": "Ari",
+     "displayname": "Ari",
+     "status": "Out",
+-    "time": "10:00",
+-    "date": "2026-1-26",
++    "time": "12:30",
++    "date": "",
+     "office": "London",
+-    "groups": "Front-End Web Development"
++    "groups": "UI/UX Design"
++  },
++  {
++    "fullname": "Maya",
++    "displayname": "Maya",
++    "status": "In",
++    "time": "8:31",
++    "date": "",
++    "office": "Toronto",
++    "groups": "Accounting"
++  },
++  {
++    "fullname": "Leo",
++    "displayname": "Leo",
++    "status": "Out",
++    "time": "12:05",
++    "date": "",
++    "office": "London",
++    "groups": "Warehouse"
++  },
++  {
++    "fullname": "Priya",
++    "displayname": "Priya",
++    "status": "In",
++    "time": "9:10",
++    "date": "",
++    "office": "Toronto",
++    "groups": "Customer Service"
++  },
++  {
++    "fullname": "Omar",
++    "displayname": "Omar",
++    "status": "In",
++    "time": "7:55",
++    "date": "",
++    "office": "London",
++    "groups": "Warehouse"
+   }
+-]
++]
+\ No newline at end of file
+diff --git a/src/App.svelte b/src/App.svelte
+index f1b3658..a57ebce 100644
+--- a/src/App.svelte
++++ b/src/App.svelte
+@@ -32,6 +32,7 @@
+   // --- Imports ---
+   import { v4 as uuid4 } from "uuid";
+   import { onMount } from "svelte";
++  import { format } from "date-fns-tz";
+   import { InfoStore, OptionsStore, EmployeeStore } from "./stores/Stores.js";
+ 
+   // --- Assets ---
+@@ -54,7 +55,7 @@
+     
+     try {
+       // fetch from API
+-      let data = await getFrom("/md-punch-in/api/status.json"); // Evoke helper method
++      let data = await getFrom(import.meta.env.BASE_URL + "api/status.json"); // Evoke helper method
+ 
+       // if there is no response set the store empty
+       if (data.response === false) {
+@@ -65,6 +66,8 @@
+       // Add an ID for rendering
+       data.forEach((e) => {
+         e.id = uuid4();
++        // Demo: everyone last punched today
++        e.date = format(new Date(), "yyyy-M-dd");
+       })
+ 
+       InfoStore.set(data); // Store data in InfoStore
+@@ -78,7 +81,7 @@
+   const fetchOptions = async () => {
+ 
+     try {
+-      let data = await getFrom("/md-punch-in/api/settings.json"); // Evoke helper method
++      let data = await getFrom(import.meta.env.BASE_URL + "api/settings.json"); // Evoke helper method
+       
+       // if there is no response set the store empty
+       if (data.response === false) {
+@@ -97,7 +100,7 @@
+   // --- Fetch Employees ---
+   const fetchEmployees = async () => {
+     try {
+-      let data = await getFrom("/md-punch-in/api/employees.json"); // Evoke helper method
++      let data = await getFrom(import.meta.env.BASE_URL + "api/employees.json"); // Evoke helper method
+       
+       // if there is no response set the store empty
+       if (data.response === false) {
+@@ -145,6 +148,8 @@
+ 
+ <!-- Root Layout -->
+ <div class="@container flex flex-col bg-bs-bodybg">
++  <!-- Demo only -->
++  <p class="bg-bs-gray text-white text-center text-sm p-2">This is a demo with made-up staff. Pick any name, type the password <strong>123</strong>, choose In or Out, then Punch.</p>
+   <Header />
+ 
+   <!-- Main Content: Form and Table -->
+diff --git a/src/components/Header.svelte b/src/components/Header.svelte
+index 2d7dfd7..bb22340 100644
+--- a/src/components/Header.svelte
++++ b/src/components/Header.svelte
+@@ -55,7 +55,7 @@
+                     "Morning")                  // Before 12pm
+ 
+     // Format date into readable string (e.g., "14:23PM - September 12, 2025")
+-    $: time = format(date, 'HH:mmaaa - MMMM dd, yyyy')
++    $: time = format(date, 'HH:mm - MMMM dd, yyyy')
+     
+ </script>
+ 
+diff --git a/vite.config.js b/vite.config.js
+index c21a07e..f6a4ffb 100644
+--- a/vite.config.js
++++ b/vite.config.js
+@@ -5,6 +5,6 @@ import tailwindcss from '@tailwindcss/vite';
+ 
+ // https://vite.dev/config/
+ export default defineConfig({
+-  base: '/md-punch-in/',
++  base: '/demos/punch-in/',
+   plugins: [svelte(), tailwindcss()],
+ })

@@ -1,0 +1,58 @@
+[
+  {
+    "fullname": "John",
+    "displayname": "John",
+    "password": "123",
+    "office": "Toronto",
+    "groups": "Sales"
+  },
+  {
+    "fullname": "Jane",
+    "displayname": "Jane",
+    "password": "123",
+    "office": "London",
+    "groups": "Marketing"
+  },
+  {
+    "fullname": "Sam",
+    "displayname": "Sam",
+    "password": "123",
+    "office": "London",
+    "groups": "Front-End Web Development"
+  },
+  {
+    "fullname": "Ari",
+    "displayname": "Ari",
+    "password": "123",
+    "office": "London",
+    "groups": "UI/UX Design"
+  },
+  {
+    "fullname": "Maya",
+    "displayname": "Maya",
+    "password": "123",
+    "office": "Toronto",
+    "groups": "Accounting"
+  },
+  {
+    "fullname": "Leo",
+    "displayname": "Leo",
+    "password": "123",
+    "office": "London",
+    "groups": "Warehouse"
+  },
+  {
+    "fullname": "Priya",
+    "displayname": "Priya",
+    "password": "123",
+    "office": "Toronto",
+    "groups": "Customer Service"
+  },
+  {
+    "fullname": "Omar",
+    "displayname": "Omar",
+    "password": "123",
+    "office": "London",
+    "groups": "Warehouse"
+  }
+]

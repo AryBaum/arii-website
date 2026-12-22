@@ -1,6 +1,12 @@
 <script>
+    import { onMount } from 'svelte';
+
     /** @type {any} */
     export let block;
+
+    // Videos play by themselves, unless someone asks their device for less motion
+    let autoplay = false;
+    onMount(() => (autoplay = !window.matchMedia('(prefers-reduced-motion: reduce)').matches));
 
     /** @param {Event} e */
     function handleImgError(e) {
@@ -24,6 +30,14 @@
 {:else if block.type === "image"}
     <figure class="block-image" class:narrow={block.narrow}>
         <img src={block.src} alt={block.caption || ""} loading="lazy" on:error={handleImgError} />
+        {#if block.caption}<figcaption>{block.caption}</figcaption>{/if}
+    </figure>
+
+{:else if block.type === "video"}
+    <figure class="block-image">
+        {#key autoplay}
+            <video src={block.src} poster={block.poster} aria-label={block.caption} {autoplay} loop muted playsinline controls preload="metadata"></video>
+        {/key}
         {#if block.caption}<figcaption>{block.caption}</figcaption>{/if}
     </figure>
 
@@ -104,6 +118,12 @@
         min-height: 160px;
         background: #f4f4f4;
         object-fit: contain;
+    }
+
+    .block-image video {
+        width: 100%;
+        border-radius: 12px;
+        display: block;
     }
 
     .block-image figcaption {

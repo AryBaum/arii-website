@@ -1,0 +1,74 @@
+[
+  {
+    "fullname": "John",
+    "displayname": "John",
+    "status": "In",
+    "time": "8:58",
+    "date": "",
+    "office": "Toronto",
+    "groups": "Sales"
+  },
+  {
+    "fullname": "Jane",
+    "displayname": "Jane",
+    "status": "In",
+    "time": "8:45",
+    "date": "",
+    "office": "London",
+    "groups": "Marketing"
+  },
+  {
+    "fullname": "Sam",
+    "displayname": "Sam",
+    "status": "In",
+    "time": "9:02",
+    "date": "",
+    "office": "London",
+    "groups": "Front-End Web Development"
+  },
+  {
+    "fullname": "Ari",
+    "displayname": "Ari",
+    "status": "Out",
+    "time": "12:30",
+    "date": "",
+    "office": "London",
+    "groups": "UI/UX Design"
+  },
+  {
+    "fullname": "Maya",
+    "displayname": "Maya",
+    "status": "In",
+    "time": "8:31",
+    "date": "",
+    "office": "Toronto",
+    "groups": "Accounting"
+  },
+  {
+    "fullname": "Leo",
+    "displayname": "Leo",
+    "status": "Out",
+    "time": "12:05",
+    "date": "",
+    "office": "London",
+    "groups": "Warehouse"
+  },
+  {
+    "fullname": "Priya",
+    "displayname": "Priya",
+    "status": "In",
+    "time": "9:10",
+    "date": "",
+    "office": "Toronto",
+    "groups": "Customer Service"
+  },
+  {
+    "fullname": "Omar",
+    "displayname": "Omar",
+    "status": "In",
+    "time": "7:55",
+    "date": "",
+    "office": "London",
+    "groups": "Warehouse"
+  }
+]
