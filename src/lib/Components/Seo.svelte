@@ -8,6 +8,8 @@
     export let title;
     /** @type {string} */
     export let description;
+    /** Link preview picture (JPG or PNG, 1200 x 630), as a path in static/ */
+    export let image = '/og-image.jpg';
     /** Keeps the page out of search results */
     export let noindex = false;
     /** Structured data for search engines (schema.org) @type {object | null} */
@@ -35,7 +37,7 @@
     <meta property="og:url" content={url} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={`${SITE_URL}/og-image.jpg`} />
+    <meta property="og:image" content={SITE_URL + image} />
     <meta name="twitter:card" content="summary_large_image" />
 
     <!-- eslint-disable-next-line svelte/no-at-html-tags (our own data, escaped above) -->

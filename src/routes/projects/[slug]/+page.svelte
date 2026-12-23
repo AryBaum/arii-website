@@ -123,6 +123,7 @@
     <Seo
         title="{project.name} Case Study | Arielle Tetelbaum"
         description={project.description ?? project.tagline}
+        image={project.linkPreview}
         noindex={project.slug === 'template'}
     />
 {/if}

@@ -55,14 +55,15 @@ export const projects = [
         preview: { video: TractVid, poster: TractPoster },
         tagline: "Redesigning a startup's website from an audit up, and moving it off an expensive website builder without losing what the owner relied on.",
         coverImage: "/projects/tract/cover.webp",
+        linkPreview: "/projects/tract/preview.jpg",
         description: "A full redesign of trACT Software's website, from a site audit to a new sitemap, every page, and an analytics dashboard. Live since November 2026.",
-        role: "UI/UX Designer · Team of 2",
+        role: "UI/UX Designer & Front-End Developer · Team of 2",
         timeline: "May – November 2026 · launched November 2026",
-        tools: ["Figma"],
+        tools: ["Figma", "FigJam", "Next.js", "Tailwind CSS"],
         liveLink: "https://tractsoftware.ca",
         liveLinkLabel: "Visit the Live Site",
 
-        overview: "trACT is a Canadian startup that makes workplace investigation software for HR professionals. Its website was built and hosted on Wix, which was costly for a small company and still had design, mobile and SEO problems. With my teammate Sam Deitz, I audited the site and presented our findings and a plan to the owner, then redesigned it from the sitemap up: every page, new logo and favicon options, the header and navigation, cookie consent, and an analytics dashboard to replace what Wix gave them. I designed everything in Figma, and Sam built the content system, analytics pipeline and hosting. The new site launched at the end of November 2026, and we still meet with the owner to help with updates.",
+        overview: "trACT is a Canadian startup that makes workplace investigation software for HR professionals. Its website was built and hosted on Wix, which was costly for a small company and still had design, mobile and SEO problems. With my teammate Sam Deitz, I audited the site and presented our findings and a plan to the owner, then redesigned it from the sitemap up: every page, new logo and favicon options, the header and navigation, cookie consent, and an analytics dashboard to replace what Wix gave them. I designed all of it myself in Figma, built the analytics dashboard's front end, and built the website's front end together with Sam, including the final polish and edits. Sam built the content system, analytics pipeline and hosting. The new site launched at the end of November 2026, and we still meet with the owner to help with updates.",
 
         sections: [
             {
@@ -151,7 +152,7 @@ export const projects = [
             {
                 heading: "An Analytics Dashboard for the Owner",
                 blocks: [
-                    { type: "text", content: "I sketched low-fidelity wireframes of the dashboard on my iPad, deciding which of the three tools' numbers the owner actually needs and how to group them, then turned them into a high-fidelity prototype in Figma. It lives in a private admin area of the site, alongside account screens where team members update their profile and, with permission, invite new users. Lots of trial and error went into the buttons and animations across the site and dashboard." }
+                    { type: "text", content: "I sketched low-fidelity wireframes of the dashboard on my iPad, deciding which of the three tools' numbers the owner actually needs and how to group them, then turned them into a high-fidelity prototype in Figma. It lives in a private admin area of the site, alongside account screens where team members update their profile and, with permission, invite new users. I built the dashboard's whole front end myself, so I could keep refining the design in the browser. Lots of trial and error went into the buttons and animations across the site and dashboard." }
                 ]
             },
             {
@@ -181,6 +182,7 @@ export const projects = [
         preview: { video: Not404Vid, poster: Not404Poster },
         tagline: "See the turn before you reach it: 3D maps of real buildings, made by the people who know them and opened from a link.",
         coverImage: "/projects/not404/cover.webp",
+        linkPreview: "/projects/not404/preview.jpg",
         description: "A 3D indoor wayfinding app my team built in 36 hours at Hack Western 13. I named it, designed the brand and designed every screen visitors and map owners see.",
         role: "Design Lead · Team of 4",
         timeline: "36 hours · Hack Western 13 · November 2026",
@@ -339,6 +341,7 @@ export const projects = [
         name: "3DW Dashboard",
         tagline: "Turning an unfinished member dashboard into one clear place for Western students to submit and track their 3D prints.",
         coverImage: "/projects/3dw-dashboard/cover.webp",
+        linkPreview: "/projects/3dw-dashboard/preview.jpg",
         coverPosition: "left top",
         preview: { video: DashboardVid, poster: DashboardPoster },
         description: "Redesigning and rebuilding 3D Western's member dashboard so students always know what stage their print is in and what to do next. In progress.",
@@ -472,6 +475,7 @@ export const projects = [
         name: "3DW Website",
         tagline: "Redesigning 3D Western's website to get students to training and the dashboard fast, while showing sponsors what the makerspaces make possible.",
         coverImage: "/projects/3dw-website/cover.webp",
+        linkPreview: "/projects/3dw-website/preview.jpg",
         preview: { video: WebsiteVid, poster: WebsitePoster },
         description: "A full redesign of the 3D Western Makerspaces website, built to route students to training and the dashboard and to show sponsors the community's impact. Launching soon.",
         role: "UI/UX Designer & Front-End Developer",
@@ -579,6 +583,7 @@ export const projects = [
         name: "Throwback",
         tagline: "A mobile app concept for reconnecting with friends from every school you've been to, from elementary to university, even when their names, faces and handles have changed.",
         coverImage: "/projects/throwback/cover.webp",
+        linkPreview: "/projects/throwback/preview.jpg",
         preview: { video: ThrowbackVid, poster: ThrowbackPoster },
         description: "A 24-hour mobile app concept for reconnecting with old school friends. Won Most Accessible at Western Founders Network's Product Design Sprint.",
         role: "Product Designer · Team of 3",
@@ -773,6 +778,7 @@ export const projects = [
         preview: { video: PartyIslandsVid, poster: PartyIslandsPoster },
         tagline: "A beach-themed typing race for up to five friends, where the most accurate typist wins, not just the fastest.",
         coverImage: "/projects/party-islands/cover.webp",
+        linkPreview: "/projects/party-islands/preview.jpg",
         description: "A multiplayer typing race for up to five players on the same network. I set the concept and designed the game's look, screens and power-ups.",
         role: "UI/UX Designer & Co-Lead · Team of 5",
         timeline: "About 6 weeks · Winter 2026",
@@ -898,9 +904,10 @@ export const projects = [
         preview: { video: PunchInVid, poster: PunchInPoster },
         tagline: "Redesigning the page Market Dental's staff use to punch in and out, so a task they repeat every day is quick and clear.",
         coverImage: "/projects/punch-in/cover.webp",
+        linkPreview: "/projects/punch-in/preview.jpg",
         description: "A redesign of the page Market Dental's staff use to punch in and out, made for phones as well as desktops. Try the live demo inside.",
         role: "UI/UX Designer · Team of 2",
-        timeline: "August – September 2025",
+        timeline: "July – August 2025",
         tools: ["Figma"],
         liveLink: "/demos/punch-in/index.html",
         liveLinkLabel: "Try the Demo",

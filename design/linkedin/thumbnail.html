@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- LinkedIn Featured thumbnail, 1200 x 627. Usage: thumbnail.html?name=trACT&img=/path/from/repo/root&pos=top -->
+<html lang="en">
+<meta charset="utf-8">
+<style>
+@font-face { font-family: Continuum; src: url(../../static/contm.ttf); }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1200px; height: 100vh; position: relative; overflow: hidden; font-family: Continuum, sans-serif;
+  background: repeating-linear-gradient(0deg, #f1f1f1, #f1f1f1 9px, #ebebeb 9px, #ebebeb 18px); }
+img { position: absolute; left: 150px; top: 28px; width: 900px; height: 456px; object-fit: cover; border: 7px solid #c2c2c2; border-radius: 44px; background: #fff; }
+.bar { position: absolute; inset: 508px 0 0; background: linear-gradient(#e3e5e8, #cfd1d6); border-top: 7px solid #43bbe5;
+  display: grid; place-items: center; font-size: 66px; font-weight: bold; color: #4a4a4a; }
+</style>
+<img alt=""><div class="bar"></div>
+<script>
+const q = new URLSearchParams(location.search), i = document.querySelector('img');
+i.src = '../..' + q.get('img'); i.style.objectPosition = q.get('pos') || 'top'; i.style.objectFit = q.get('fit') || 'cover';
+document.querySelector('.bar').textContent = q.get('name');
+</script>
+</html>

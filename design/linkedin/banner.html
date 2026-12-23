@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- LinkedIn banner, 1584 x 396. Screenshot at that size (2x) to re-export banner.png.
+     The profile photo covers up to the left half on narrow screens, so all text stays right of x = 800. -->
+<html lang="en">
+<meta charset="utf-8">
+<style>
+@font-face { font-family: Continuum; src: url(../../static/contm.ttf); }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1584px; height: 396px; position: relative; overflow: hidden; font-family: Continuum, sans-serif;
+  background: repeating-linear-gradient(0deg, #f1f1f1, #f1f1f1 9px, #ebebeb 9px, #ebebeb 18px); }
+.card { position: absolute; left: 800px; width: 530px; top: 62px; text-align: center; white-space: nowrap; }
+h1 { font-size: 70px; line-height: 1.1; color: #454545; }
+.role { font-size: 41px; color: #666; margin-top: 12px; font-weight: bold; }
+.mii { position: absolute; left: 1322px; top: 42px; height: 256px; }
+svg { position: absolute; left: 0; bottom: 0; width: 1584px; height: 124px; overflow: visible; }
+.url { position: absolute; left: 800px; width: 530px; bottom: 21px; text-align: center; font-size: 45px; font-weight: bold; color: #555; }
+</style>
+<div class="card"><h1>Arielle Tetelbaum</h1><p class="role">UI/UX &amp; Product Designer</p></div>
+<img class="mii" src="../../src/lib/assets/channels/MiiStill.webp" alt="">
+<svg viewBox="0 0 1584 124">
+  <defs><linearGradient id="f" x2="0" y2="1"><stop stop-color="#e3e5e8"/><stop offset="1" stop-color="#cfd1d6"/></linearGradient></defs>
+  <path d="M0 0H730C800 0 800 36 870 36H1260C1330 36 1330 0 1400 0H1584V124H0Z" fill="url(#f)"/>
+  <path d="M-9 0H730C800 0 800 36 870 36H1260C1330 36 1330 0 1400 0H1593" fill="none" stroke="#43bbe5" stroke-width="7"/>
+</svg>
+<div class="url">arielletetelbaum.com</div>
+</html>
