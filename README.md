@@ -24,6 +24,7 @@ npm run build    # production build
 | Footer clock + Arii / Mail buttons | `src/lib/Components/Footer.svelte` |
 | Case study page | `src/routes/projects/[slug]/+page.svelte` |
 | Sounds + boot music | `src/lib/sound.js`, `src/lib/assets/sfx/` |
+| Site address, search and link preview info | `src/lib/seo.js` |
 | Wii colours | CSS variables at the top of `src/app.css` |
 
 ## Adding a channel

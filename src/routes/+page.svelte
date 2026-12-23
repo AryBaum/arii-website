@@ -6,7 +6,9 @@
 	import ControlPanel from "$lib/Components/ControlPanel.svelte";
 	import MailModal from "$lib/Components/MailModal.svelte";
 	import Intro from "$lib/Components/Intro.svelte";
+	import Seo from '$lib/Components/Seo.svelte';
 	import { computeLayout } from '$lib/wiiLayout.js';
+	import { AUTHOR, PERSON, SITE_DESCRIPTION, SITE_URL, channelLinks } from '$lib/seo.js';
 
 	let showControlPanel = false;
 	let showMail = false;
@@ -29,9 +31,11 @@
 	});
 </script>
 
-<svelte:head>
-	<title>Arii Menu</title>
-</svelte:head>
+<Seo
+	title="{AUTHOR} | UI/UX Designer"
+	description={SITE_DESCRIPTION}
+	jsonLd={{ '@graph': [{ '@type': 'WebSite', name: AUTHOR, url: `${SITE_URL}/` }, PERSON] }}
+/>
 
 <div
 	class="page"
@@ -42,6 +46,20 @@
 	style:--time-font={layout ? `${layout.timeFont}px` : null}
 	style:--date-font={layout ? `${layout.dateFont}px` : null}
 >
+  <!-- The menu is all pictures and is drawn after the page loads, so this gives screen
+       readers and search engines the same channels as text. Skipped by the Tab key,
+       since the tiles themselves can be tabbed to. -->
+  <div class="text-menu">
+    <h1>{AUTHOR}, UI/UX Designer</h1>
+    <nav aria-label="All channels">
+      <ul>
+        {#each channelLinks as channel (channel.href)}
+          <li><a href={channel.href} tabindex="-1">{channel.name}</a>: {channel.description}</li>
+        {/each}
+      </ul>
+    </nav>
+  </div>
+
   <Grid {layout} />
   <Footer
     on:openControlPanel={() => showControlPanel = true}
@@ -75,5 +93,14 @@
     flex-direction: column;
     overflow: hidden;
     background: var(--wii-stripes);
+  }
+
+  .text-menu {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 </style>

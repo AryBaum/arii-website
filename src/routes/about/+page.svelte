@@ -1,6 +1,8 @@
 <script>
     import { playSound } from '$lib/sound.js';
     import { launchTo } from '$lib/transitions.js';
+    import Seo from '$lib/Components/Seo.svelte';
+    import { PERSON } from '$lib/seo.js';
     import footerSfx from '$lib/assets/sfx/Footer.wav';
     import hoverSfx from '$lib/assets/sfx/Hover.wav';
     import MiiWave from '$lib/assets/channels/MiiWave.webp';
@@ -49,10 +51,11 @@
     const hover = () => playSound(hoverSfx, 0.25);
 </script>
 
-<svelte:head>
-    <title>About Mii — Arii</title>
-    <meta name="description" content="Arielle Tetelbaum is a UI/UX designer studying Computer Science and Game Development at Western University." />
-</svelte:head>
+<Seo
+    title="About Arielle Tetelbaum | UI/UX Designer"
+    description="Arielle Tetelbaum is a UI/UX designer studying Computer Science and Game Development at Western University. Read her story and get in touch."
+    jsonLd={{ '@type': 'ProfilePage', mainEntity: PERSON }}
+/>
 
 <div class="about-page channel-in">
     <div class="breadcrumb">
@@ -70,7 +73,7 @@
         </picture>
         <div class="bubble">
             <h1>I can't use an app without noticing what's confusing and sketching a fix, so I made it my job.</h1>
-            <p class="sub">I'm Arielle, a UI/UX designer studying Computer Science, with a minor in Game Development, at Western University.</p>
+            <p class="sub">I'm Arielle Tetelbaum, a UI/UX designer studying Computer Science, with a minor in Game Development, at Western University.</p>
             <div class="actions">
                 <button class="btn primary" on:mouseenter={hover} on:click={openResume}>View Resume</button>
                 <a class="btn" href="mailto:{EMAIL}" on:mouseenter={hover}>Email</a>

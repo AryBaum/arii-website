@@ -16,7 +16,7 @@
 </script>
 
 <svelte:head>
-    <title>{status} — Arii</title>
+    <title>{status} | Arielle Tetelbaum</title>
 </svelte:head>
 
 <div class="error-page">

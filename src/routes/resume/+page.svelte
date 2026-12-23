@@ -3,6 +3,7 @@
     import { playSound } from '$lib/sound.js';
     import { launchTo } from '$lib/transitions.js';
     import footerSfx from '$lib/assets/sfx/Footer.wav';
+    import Seo from '$lib/Components/Seo.svelte';
     import PdfViewer from '$lib/Components/PdfViewer.svelte';
 
     const RESUME = '/resume.pdf';
@@ -22,9 +23,10 @@
     };
 </script>
 
-<svelte:head>
-    <title>Resume — Arii</title>
-</svelte:head>
+<Seo
+    title="Resume | Arielle Tetelbaum"
+    description="The resume of Arielle Tetelbaum, a UI/UX designer studying Computer Science at Western University. View it online or download the PDF."
+/>
 
 <div class="resume-page channel-in" class:fill-screen={viewer === 'native'}>
     <div class="breadcrumb">

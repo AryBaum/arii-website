@@ -2,6 +2,7 @@
     import { onMount } from 'svelte';
     import { playSound } from '$lib/sound.js';
     import { launchTo } from '$lib/transitions.js';
+    import Seo from '$lib/Components/Seo.svelte';
     import footerSfx from '$lib/assets/sfx/Footer.wav';
 
     // Page for a Java game that runs in the browser (see /games in the repo).
@@ -92,10 +93,7 @@
     };
 </script>
 
-<svelte:head>
-    <title>{title} — Arii</title>
-    <meta name="description" content={description} />
-</svelte:head>
+<Seo title="{title} | Arielle Tetelbaum" {description} />
 
 <svelte:window bind:innerHeight={windowHeight} on:message={onMessage} on:keydown={onKey} />
 

@@ -5,6 +5,7 @@
     import hoverSfx from '$lib/assets/sfx/Hover.wav';
     import selectSfx from '$lib/assets/sfx/Select.wav';
     import { onMount, tick } from 'svelte';
+    import Seo from '$lib/Components/Seo.svelte';
     import CaseStudyBlock from '$lib/Components/CaseStudyBlock.svelte';
 
     export let data;
@@ -117,9 +118,14 @@
     });
 </script>
 
-<svelte:head>
-    <title>{project ? `${project.name} — Arii` : 'Project — Arii'}</title>
-</svelte:head>
+{#if project}
+    <!-- The template is only a reference for writing case studies -->
+    <Seo
+        title="{project.name} Case Study | Arielle Tetelbaum"
+        description={project.description ?? project.tagline}
+        noindex={project.slug === 'template'}
+    />
+{/if}
 
 {#if !project}
     <div class="not-found">

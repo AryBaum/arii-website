@@ -4,17 +4,12 @@
     import { get } from 'svelte/store';
     import { introActive } from '$lib/stores.js';
     import { fade } from 'svelte/transition';
-    import { page } from '$app/stores';
     import { afterNavigate } from '$app/navigation';
     import { screenFlash } from '$lib/transitions.js';
     import { initBootSequence, preloadSounds } from '$lib/sound.js';
     import { sfx } from '$lib/sfxPaths.js';
     import StartSfx from '$lib/assets/sfx/Start.mp3';
     import MenuSfx from '$lib/assets/sfx/Menu.mp3';
-
-    // Shown when the site is shared on LinkedIn, Discord, iMessage, etc.
-    const siteTitle = 'Arii — Portfolio';
-    const siteDescription = 'Arielle Tetelbaum — UI/UX designer & frontend developer. A portfolio you can browse like the Wii Menu.';
 
     // Once the new page is on screen, fade away the white channel-switch flash
     afterNavigate(() => {
@@ -34,15 +29,6 @@
         return () => window.removeEventListener('pointerdown', startOnInteract);
     });
 </script>
-
-<svelte:head>
-    <meta name="description" content={siteDescription} />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={siteTitle} />
-    <meta property="og:description" content={siteDescription} />
-    <meta property="og:image" content={`${$page.url.origin}/AriiLogo.png`} />
-    <meta name="twitter:card" content="summary" />
-</svelte:head>
 
 <slot />
 
