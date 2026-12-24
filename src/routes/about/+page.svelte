@@ -2,11 +2,10 @@
     import { playSound } from '$lib/sound.js';
     import { launchTo } from '$lib/transitions.js';
     import Seo from '$lib/Components/Seo.svelte';
+    import LiveMii from '$lib/Components/LiveMii.svelte';
     import { PERSON } from '$lib/seo.js';
     import footerSfx from '$lib/assets/sfx/Footer.wav';
     import hoverSfx from '$lib/assets/sfx/Hover.wav';
-    import MiiWave from '$lib/assets/channels/MiiWave.webp';
-    import MiiStill from '$lib/assets/channels/MiiStill.webp';
 
     const EMAIL = 'atetelba@uwo.ca';
     const LINKEDIN = 'https://www.linkedin.com/in/arielle-tetelbaum';
@@ -49,6 +48,19 @@
     };
 
     const hover = () => playSound(hoverSfx, 0.25);
+
+    // The Mii gets excited while one of these buttons is pointed at, or reached with the keyboard
+    let excited = false;
+    /** @param {HTMLElement} node */
+    function excites(node) {
+        const on = () => (excited = true);
+        const off = () => (excited = false);
+        const onFocus = () => node.matches(':focus-visible') && on();
+        node.addEventListener('pointerenter', on);
+        node.addEventListener('pointerleave', off);
+        node.addEventListener('focus', onFocus);
+        node.addEventListener('blur', off);
+    }
 </script>
 
 <Seo
@@ -66,19 +78,17 @@
 
     <!-- The Mii says hi, like a Mii talking in a Wii game -->
     <header class="intro">
-        <!-- Waves once, then rests; reduced-motion visitors get the still pose -->
-        <picture class="mii-wrap">
-            <source srcset={MiiStill} media="(prefers-reduced-motion: reduce)" />
-            <img class="mii" src={MiiWave} alt="Arielle's Mii waving hello" width="410" height="424" />
-        </picture>
+        <div class="mii-wrap">
+            <LiveMii {excited} />
+        </div>
         <div class="bubble">
             <h1>I can't use an app without noticing what's confusing and sketching a fix, so I made it my job.</h1>
             <p class="sub">I'm Arielle Tetelbaum, a UI/UX designer studying Computer Science, with a minor in Game Development, at Western University.</p>
             <div class="actions">
-                <button class="btn primary" on:mouseenter={hover} on:click={openResume}>View Resume</button>
-                <a class="btn" href="mailto:{EMAIL}" on:mouseenter={hover}>Email</a>
-                <a class="btn" href={LINKEDIN} target="_blank" rel="noopener" on:mouseenter={hover}>LinkedIn</a>
-                <a class="btn" href={GITHUB} target="_blank" rel="noopener" on:mouseenter={hover}>GitHub</a>
+                <button class="btn primary" use:excites on:mouseenter={hover} on:click={openResume}>View Resume</button>
+                <a class="btn" href="mailto:{EMAIL}" use:excites on:mouseenter={hover}>Email</a>
+                <a class="btn" href={LINKEDIN} target="_blank" rel="noopener" use:excites on:mouseenter={hover}>LinkedIn</a>
+                <a class="btn" href={GITHUB} target="_blank" rel="noopener" use:excites on:mouseenter={hover}>GitHub</a>
             </div>
         </div>
     </header>
@@ -185,16 +195,7 @@
     }
 
     .mii-wrap {
-        flex: 0 0 220px;
-    }
-
-    .mii {
-        display: block;
-        width: 100%;
-        height: auto;
-        /* The render is cut off at the waist, so fade it out instead of a hard edge */
-        -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent);
-        mask-image: linear-gradient(to bottom, #000 82%, transparent);
+        flex: 0 0 250px;
     }
 
     .bubble {
@@ -423,13 +424,13 @@
             gap: 18px;
         }
 
-        .mii-wrap { flex-basis: auto; width: 160px; }
+        .mii-wrap { flex-basis: auto; width: 200px; margin-bottom: -8px; }
 
         .bubble { align-self: stretch; padding: 22px; }
 
         /* Tail points up at the Mii instead */
         .bubble::before {
-            left: 64px;
+            left: 84px;
             top: -11px;
             transform: rotate(135deg);
         }
